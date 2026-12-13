@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pump.fun Monitor — SW-1002</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>pump.fun Monitor</h1>
+  <p id="status">Loading feed…</p>
+</header>
+
+<section class="controls" aria-label="Filters and alerts">
+  <label>Search <input id="q" type="search" placeholder="name, symbol, mint"></label>
+  <label>Min mcap $ <input id="minMcap" type="number" min="0" step="1000" value="0"></label>
+  <label>Min 1h vol $ <input id="minVol" type="number" min="0" step="100" value="0"></label>
+  <label>Min bonding % <input id="minBonding" type="number" min="0" max="100" value="0"></label>
+  <label><input id="onlyMigrated" type="checkbox"> Migrated (PumpSwap) only</label>
+  <label><input id="watchOnly" type="checkbox"> Watchlist only</label>
+  <label>Alert mcap $ <input id="alertMcap" type="number" min="0" step="1000" value="50000"></label>
+  <label>Volume spike × <input id="spikeX" type="number" min="1" step="0.5" value="3"></label>
+  <label>Refresh s <input id="refreshS" type="number" min="5" step="5" value="10"></label>
+  <label><input id="wsToggle" type="checkbox"> PumpPortal live WS (new tokens + migrations)</label>
+</section>
+
+<main>
+  <section>
+    <h2>Token feed</h2>
+    <div id="grid" class="grid"></div>
+  </section>
+  <aside>
+    <section>
+      <h2>Buy / sell flow</h2>
+      <ul id="flow" class="feed"></ul>
+    </section>
+    <section>
+      <h2>Alerts</h2>
+      <ul id="alerts" class="feed"></ul>
+    </section>
+    <section>
+      <h2>PumpSwap liquidity</h2>
+      <ul id="liquidity" class="feed"></ul>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <p>Data: DexScreener public API (pumpfun / pumpswap pairs), polled. Bonding % is an
+  estimate from market cap vs ~$69k graduation. Optional PumpPortal WebSocket streams
+  new-token and migration events directly in your browser. Not financial advice.</p>
+</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

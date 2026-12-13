@@ -1,0 +1,1 @@
+{"description":"Real-time pump.fun monitoring dashboard: launches, bonding curve, buy/sell flow, migrations, PumpSwap liquidity (zero dependencies, Node >= 18)","engines":{"node":">=18"},"name":"sw1002-pumpfun-dashboard","private":true,"scripts":{"demo":"node server.mjs --demo","start":"node server.mjs","test":"node --test tests/core.test.mjs"},"type":"module","version":"1.0.0"}
